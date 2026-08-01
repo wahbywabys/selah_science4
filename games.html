@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selah ElTelmeez · Science 4 — Chapter 1 Science Games</title>
+<meta name="theme-color" content="#0C6E5B">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Science Games">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--teal:#148F77;--teal-dk:#0C6E5B;--pink:#D6336C;--amber:#E8890C;--purple:#7C52C9;--blue:#3B6FD4;
+ --ink:#12294A;--mute:#6A7A92;--line:#e0e7ef;--bg:#eef3f8;--card:#fff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito',system-ui,Arial,sans-serif;color:var(--ink);min-height:100vh;
+ background:radial-gradient(1100px 500px at 8% -8%,#e4fff7 0,transparent 55%),
+ radial-gradient(1000px 520px at 100% 0,#ffe9f1 0,transparent 48%),var(--bg)}
+.wrap{max-width:1000px;margin:0 auto;padding:0 16px 70px}
+header.top{background:linear-gradient(120deg,#0C6E5B,#148F77 45%,#D6336C);color:#fff;box-shadow:0 4px 18px rgba(18,41,74,.18)}
+.top .inner{max-width:1000px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+.logo{width:44px;height:44px;border-radius:13px;background:rgba(255,255,255,.16);border:2px solid rgba(255,255,255,.5);display:flex;align-items:center;justify-content:center;flex:none}
+.logo svg{width:26px;height:26px}
+.top b{font-family:'Baloo 2';font-weight:800;font-size:20px;display:block;line-height:1.05}
+.top span{font-size:11.5px;opacity:.92;font-weight:700;letter-spacing:.3px}
+nav.gnav{display:flex;gap:7px;flex-wrap:wrap;padding:11px 16px 0;max-width:1000px;margin:0 auto}
+.gtab{border:none;cursor:pointer;font-family:'Baloo 2';font-weight:700;font-size:13.5px;color:#fff;background:rgba(255,255,255,.18);
+ padding:9px 15px;border-radius:12px 12px 0 0;display:flex;align-items:center;gap:7px;opacity:.85;transition:.15s}
+.gtab:hover{opacity:1}.gtab.on{background:var(--bg);color:var(--ink);opacity:1}
+.gtab .n{width:20px;height:20px;border-radius:50%;background:var(--pink);color:#fff;font-size:12px;display:flex;align-items:center;justify-content:center}
+.gtab.on .n{background:var(--pink)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:0 16px 16px 16px;box-shadow:0 8px 24px rgba(18,41,74,.07);padding:20px 20px 24px;margin-top:0}
+.htitle{display:flex;align-items:center;gap:12px;margin:0 0 4px}
+.htitle .ic{width:44px;height:44px;border-radius:12px;background:var(--tint,#e1f4ef);display:flex;align-items:center;justify-content:center;font-size:24px;flex:none}
+.htitle h2{font-family:'Baloo 2';font-weight:800;font-size:23px;margin:0}
+.htitle .lc{font-family:'Baloo 2';font-weight:800;font-size:12px;color:#fff;background:var(--accent,#148F77);border-radius:20px;padding:2px 10px}
+.intro{color:#41526a;font-size:14px;margin:4px 0 16px;line-height:1.5}
+.gamebar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+.btn{border:none;cursor:pointer;font-family:'Baloo 2';font-weight:700;font-size:13.5px;color:#fff;background:var(--accent,#148F77);
+ padding:9px 16px;border-radius:11px;display:inline-flex;align-items:center;gap:7px;transition:.12s}
+.btn:hover{filter:brightness(1.07)}.btn svg{width:16px;height:16px}
+.btn.ghost{background:#fff;color:var(--ink);border:1.6px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent,#148F77)}
+.pill{font-family:'Baloo 2';font-weight:700;font-size:13px;background:#fff;border:1.6px solid var(--line);border-radius:20px;padding:7px 14px}
+.pill.win{background:#e8f7f0;border-color:#9fdcc3;color:#0C6E5B}
+.note{font-size:12.6px;color:var(--mute);margin-top:12px}
+.hide{display:none!important}
+.two{display:flex;gap:26px;flex-wrap:wrap;align-items:flex-start}
+
+/* word search */
+.wsgrid{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;user-select:none;touch-action:none;box-shadow:0 4px 14px rgba(18,41,74,.05)}
+.wsrow{display:flex}
+.wscell{width:34px;height:34px;display:flex;align-items:center;justify-content:center;font-family:'Baloo 2';font-weight:700;font-size:16px;cursor:pointer;border-radius:7px;color:var(--ink)}
+.wscell.sel{background:var(--pink);color:#fff}
+.wscell.found{background:#bfe9d6;color:#0C6E5B}
+.wlist{display:flex;flex-wrap:wrap;gap:8px;max-width:320px;align-content:flex-start}
+.wchip{font-family:'Baloo 2';font-weight:700;font-size:13.5px;background:#fff;border:1.6px solid var(--line);border-radius:20px;padding:6px 13px}
+.wchip.found{background:#e8f7f0;border-color:#9fdcc3;color:#0C6E5B;text-decoration:line-through}
+
+/* crossword acrostic */
+table.aw{border-collapse:collapse;margin-bottom:6px}
+table.aw td{width:36px;height:36px;padding:0;border:1px solid #cdd7e2;text-align:center;position:relative;background:#fff}
+table.aw td.blank{border:none;background:transparent}
+table.aw td.secret{background:#ffe0ec;border-color:#f3a9c4}
+table.aw td.secret.ok{background:#ffd0e0}
+table.aw td input{width:100%;height:100%;border:none;text-align:center;font-family:'Baloo 2';font-weight:800;font-size:17px;text-transform:uppercase;background:transparent;color:var(--ink);outline:none;padding:0}
+table.aw td.done input{color:#0C6E5B}
+.awrow{display:flex;align-items:center;gap:12px;margin-bottom:8px}
+.awrow .cl{font-size:13.5px;color:#33475b}.awrow .cl b{color:var(--pink)}
+.secretbox{margin-top:8px;font-family:'Baloo 2';font-weight:800;font-size:18px;color:var(--pink);display:flex;align-items:center;gap:10px}
+.secretbox .tiles{display:flex;gap:6px}
+.secretbox .tiles span{width:30px;height:34px;border-radius:8px;background:#ffe0ec;border:1.6px solid #f3a9c4;display:flex;align-items:center;justify-content:center;color:#c0245a}
+.secretbox .tiles span.lit{background:var(--pink);color:#fff}
+
+/* sorting */
+.bank{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.item{cursor:pointer;background:#fff;border:1.8px solid var(--line);border-radius:14px;padding:10px 14px;display:flex;align-items:center;gap:9px;
+ font-family:'Baloo 2';font-weight:700;font-size:15px;transition:.12s}
+.item .em{font-size:26px}
+.item:hover{border-color:var(--accent)}
+.item.sel{border-color:var(--pink);box-shadow:0 0 0 3px rgba(214,51,108,.16)}
+.item.placed{opacity:.55;cursor:default}
+.item.bad{animation:shake .3s}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.buckets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.bucket{border:2.5px dashed #c7d2de;border-radius:16px;padding:12px;min-height:150px;background:#fbfdff;transition:.12s}
+.bucket:hover{border-color:var(--accent)}
+.bucket h4{font-family:'Baloo 2';font-weight:800;margin:0 0 8px;font-size:15px;color:var(--accent);display:flex;align-items:center;gap:8px}
+.bucket .drop{display:flex;flex-direction:column;gap:8px}
+.bucket .got{background:#e8f7f0;border:1.6px solid #9fdcc3;border-radius:11px;padding:7px 11px;font-family:'Baloo 2';font-weight:700;color:#0C6E5B;display:flex;align-items:center;gap:8px}
+.bucket .got .em{font-size:22px}
+
+/* matching */
+.matchgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;max-width:640px}
+.mcol{display:flex;flex-direction:column;gap:11px}
+.mcard{border:1.8px solid var(--line);background:#fff;border-radius:13px;padding:11px 13px;cursor:pointer;font-family:'Baloo 2';font-weight:700;font-size:15.5px;display:flex;align-items:center;gap:10px;transition:.12s}
+.mcard .em{font-size:26px}
+.mcard:hover{border-color:var(--accent)}
+.mcard.sel{border-color:var(--pink);box-shadow:0 0 0 3px rgba(214,51,108,.16)}
+.mcard.done{background:#e8f7f0;border-color:#9fdcc3;color:#0C6E5B;cursor:default}
+.mcard.bad{animation:shake .3s}
+
+/* connect the dots */
+.dotwrap{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px;display:inline-block;box-shadow:0 4px 14px rgba(18,41,74,.05)}
+svg.dots{touch-action:manipulation;display:block}
+svg.dots circle.dot{fill:#fff;stroke:var(--blue);stroke-width:2.5;cursor:pointer}
+svg.dots circle.dot.hit{fill:var(--blue)}
+svg.dots text.dl{font-family:'Baloo 2';font-weight:700;font-size:12px;fill:#33475b;pointer-events:none}
+.reveal{margin-top:10px;font-family:'Baloo 2';font-weight:800;font-size:17px;color:var(--teal-dk);display:none}
+.win-banner{margin-top:14px;background:#e8f7f0;border:1.6px solid #9fdcc3;border-radius:14px;padding:12px 16px;font-family:'Baloo 2';font-weight:800;color:#0C6E5B;font-size:16px;display:none}
+.win-banner.show{display:block}
+@media(max-width:620px){.buckets{grid-template-columns:1fr}.wscell{width:29px;height:29px;font-size:14px}table.aw td{width:30px;height:30px}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="inner">
+    <span class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v3a4 4 0 0 1-8 0Z"/><path d="M8 6H5v1a3 3 0 0 0 3 3M16 6h3v1a3 3 0 0 1-3 3M9 20h6M10 20v-4M14 20v-4"/></svg></span>
+    <div style="flex:1"><b>Chapter 1 · Science Games</b><span>Selah ElTelmeez · Science 4 — External Book · play, then check!</span></div><button id="installBtn" style="display:none;cursor:pointer;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.16);color:#fff;font-family:'Baloo 2';font-weight:700;font-size:12px;padding:6px 12px;border-radius:20px">⤓ Install app</button>
+  </div>
+  <nav class="gnav" id="gnav"></nav>
+</header>
+<div class="wrap"><div id="view"></div></div>
+
+<script>
+/* ============ book's games + answers ============ */
+const GAMES=[
+ {id:'ws',   n:1, tab:'Word Search',   ic:'🔎', code:'1-1', accent:'#148F77', tint:'#e1f4ef'},
+ {id:'cross',n:2, tab:'Secret Crossword',ic:'✏️', code:'1-2', accent:'#D6336C', tint:'#ffe0ec'},
+ {id:'sort', n:3, tab:'Path-Finder',    ic:'🧭', code:'1-3', accent:'#E8890C', tint:'#fbeedd'},
+ {id:'match',n:4, tab:'Dots & Match',   ic:'🐟', code:'1-4', accent:'#3B6FD4', tint:'#e8eefb'},
+];
+let cur='ws';
+function nav(){
+  document.getElementById('gnav').innerHTML=GAMES.map(g=>`<button class="gtab ${g.id===cur?'on':''}" data-g="${g.id}"><span class="n">${g.n}</span>${g.tab}</button>`).join('');
+  document.querySelectorAll('.gtab').forEach(b=>b.onclick=()=>{cur=b.dataset.g;nav();render();});
+}
+function head(g,sub){return `<div class="htitle"><span class="ic" style="background:${g.tint}">${g.ic}</span><h2>${g.tab}</h2><span class="lc" style="background:${g.accent}">Lesson ${g.code}</span></div><div class="intro">${sub}</div>`;}
+function render(){
+  const g=GAMES.find(x=>x.id===cur);
+  const v=document.getElementById('view');v.style.setProperty('--accent',g.accent);v.style.setProperty('--tint',g.tint);
+  ({ws:ws,cross:cross,sort:sort,match:match}[cur])(v,g);
+}
+
+/* ================= 1) WORD SEARCH ================= */
+const WS_WORDS=['LIVING','PLANT','ANIMAL','HABITAT','WATER','FOOD','GROW','AIR'];
+function placeWords(words,size){
+  const grid=Array.from({length:size},()=>Array(size).fill(''));
+  const dirs=[[0,1],[1,0]]; // across or down (like the book)
+  const rnd=n=>Math.floor(Math.random()*n);
+  words.sort((a,b)=>b.length-a.length).forEach(w=>{
+    for(let t=0;t<300;t++){const[dr,dc]=dirs[rnd(2)],r=rnd(size),c=rnd(size);
+      const er=r+dr*(w.length-1),ec=c+dc*(w.length-1);if(er>=size||ec>=size)continue;
+      let ok=true;for(let i=0;i<w.length;i++){const g=grid[r+dr*i][c+dc*i];if(g&&g!==w[i]){ok=false;break;}}
+      if(!ok)continue;for(let i=0;i<w.length;i++)grid[r+dr*i][c+dc*i]=w[i];break;}
+  });
+  const AZ='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+  for(let r=0;r<size;r++)for(let c=0;c<size;c++)if(!grid[r][c])grid[r][c]=AZ[rnd(26)];
+  return grid;
+}
+let wsState;
+function ws(v,g){
+  const size=12,grid=placeWords(WS_WORDS.slice(),size);
+  wsState={grid,size,found:new Set()};
+  v.innerHTML=head(g,'Find the <b>8 hidden science words</b> below — each one runs <b>across</b> or <b>down</b>. Click the first letter, then the last letter.')
+   +`<div class="gamebar"><button class="btn" id="wsnew"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>New grid</button>
+     <button class="btn ghost" id="wsrev">Reveal words</button><span class="pill" id="wssc">0 / 8</span></div>
+   <div class="two"><div class="wsgrid" id="wsg">${grid.map((row,r)=>`<div class="wsrow">${row.map((ch,c)=>`<div class="wscell" data-r="${r}" data-c="${c}">${ch}</div>`).join('')}</div>`).join('')}</div>
+     <div><h4 style="font-family:'Baloo 2';margin:2px 0 9px;color:var(--teal-dk)">Words to find</h4>
+       <div class="wlist" id="wsl">${WS_WORDS.map(w=>`<span class="wchip" data-w="${w}">${w[0]+w.slice(1).toLowerCase()}</span>`).join('')}</div></div></div>
+   <div class="win-banner" id="wswin">🎉 You found all 8 words — brilliant, scientist!</div>
+   <div class="note">Tip: words only go left→right or top→bottom, just like in the book.</div>`;
+  document.getElementById('wsnew').onclick=()=>ws(v,g);
+  document.getElementById('wsrev').onclick=()=>revealWS(v);
+  wireWS(v);
+}
+function cellAt(v,r,c){return v.querySelector(`.wscell[data-r="${r}"][data-c="${c}"]`);}
+function wireWS(v){
+  let start=null;
+  const line=(a,b)=>{const dr=Math.sign(b[0]-a[0]),dc=Math.sign(b[1]-a[1]);
+    if(!(a[0]===b[0]||a[1]===b[1]))return null; // across or down only
+    const len=Math.max(Math.abs(b[0]-a[0]),Math.abs(b[1]-a[1]))+1;const p=[];for(let i=0;i<len;i++)p.push([a[0]+dr*i,a[1]+dc*i]);return p;};
+  const clearSel=()=>v.querySelectorAll('.wscell.sel').forEach(e=>e.classList.remove('sel'));
+  v.querySelectorAll('.wscell').forEach(el=>el.onclick=()=>{
+    const r=+el.dataset.r,c=+el.dataset.c;
+    if(!start){clearSel();start=[r,c];el.classList.add('sel');return;}
+    const path=line(start,[r,c]);clearSel();
+    if(path){let s='';path.forEach(([rr,cc])=>s+=wsState.grid[rr][cc]);const rev=s.split('').reverse().join('');
+      const hit=WS_WORDS.find(w=>!wsState.found.has(w)&&(w===s||w===rev));
+      if(hit){wsState.found.add(hit);path.forEach(([rr,cc])=>cellAt(v,rr,cc).classList.add('found'));
+        v.querySelector(`.wchip[data-w="${hit}"]`).classList.add('found');
+        document.getElementById('wssc').textContent=`${wsState.found.size} / 8`;
+        if(wsState.found.size===8){document.getElementById('wssc').classList.add('win');document.getElementById('wswin').classList.add('show');}}
+    }
+    start=null;
+  });
+}
+function revealWS(v){
+  WS_WORDS.forEach(w=>{if(wsState.found.has(w))return;
+    // brute-find and mark
+    const g=wsState.grid,s=wsState.size,dirs=[[0,1],[1,0]];
+    for(let r=0;r<s;r++)for(let c=0;c<s;c++)for(const[dr,dc]of dirs){let ok=true;for(let i=0;i<w.length;i++){const rr=r+dr*i,cc=c+dc*i;if(rr>=s||cc>=s||g[rr][cc]!==w[i]){ok=false;break;}}
+      if(ok){for(let i=0;i<w.length;i++)cellAt(v,r+dr*i,c+dc*i).classList.add('found');wsState.found.add(w);v.querySelector(`.wchip[data-w="${w}"]`).classList.add('found');}}
+  });
+  document.getElementById('wssc').textContent='8 / 8';
+}
+
+/* ================= 2) SECRET CROSSWORD (acrostic → LOOK) ================= */
+const AW=[
+ {w:'COLOUR', clue:'The red, blue or green of a thing.', hi:2},   // L
+ {w:'OBSERVE',clue:'To watch something very carefully.', hi:0},   // O
+ {w:'RECORD', clue:'To write down what you see.', hi:3},          // O
+ {w:'SKETCH', clue:'A quick drawing you make of what you see.', hi:1}, // K
+];
+const SECRET_COL=3, SECRET='LOOK';
+function cross(v,g){
+  const width=Math.max(...AW.map(a=>(SECRET_COL-a.hi)+a.w.length));
+  let rows='';
+  AW.forEach((a,ri)=>{
+    const start=SECRET_COL-a.hi;
+    let cells='';
+    for(let c=0;c<width;c++){
+      const idx=c-start;
+      if(idx>=0&&idx<a.w.length){const sec=c===SECRET_COL?' secret':'';
+        cells+=`<td class="c${sec}" data-r="${ri}" data-c="${idx}"><input maxlength="1" data-r="${ri}" data-c="${idx}" autocomplete="off"></td>`;}
+      else cells+='<td class="blank"></td>';
+    }
+    rows+=`<div class="awrow"><table class="aw"><tr>${cells}</tr></table><span class="cl"><b>${ri+1}.</b> ${a.clue} <span style="color:#9aa7b6">(${a.w.length})</span></span></div>`;
+  });
+  v.innerHTML=head(g,'Solve the four clues. The <b>pink squares</b>, read from top to bottom, spell a <b>secret word</b> — the thing every scientist does!')
+   +`<div class="gamebar"><button class="btn ghost" id="awrev">Reveal answers</button><button class="btn ghost" id="awclr">Clear</button><span class="pill" id="awsc">0 / 4</span></div>`
+   +rows
+   +`<div class="secretbox">Secret word: <span class="tiles" id="awtiles">${SECRET.split('').map(ch=>`<span data-ch="${ch}">?</span>`).join('')}</span></div>
+     <div class="win-banner" id="awwin">🎉 The secret word is <b>LOOK</b> — exactly what a good scientist always does!</div>
+     <div class="note">Each answer is a word from Lesson 1‑2 about observing carefully.</div>`;
+  const inputs=[...v.querySelectorAll('table.aw input')];
+  inputs.forEach((inp,i)=>{
+    inp.oninput=()=>{inp.value=inp.value.toUpperCase().replace(/[^A-Z]/g,'');checkAW(v);if(inp.value&&inputs[i+1])inputs[i+1].focus();};
+    inp.onkeydown=e=>{if(e.key==='Backspace'&&!inp.value&&inputs[i-1])inputs[i-1].focus();};
+  });
+  document.getElementById('awrev').onclick=()=>{AW.forEach((a,ri)=>{for(let c=0;c<a.w.length;c++){const inp=v.querySelector(`input[data-r="${ri}"][data-c="${c}"]`);inp.value=a.w[c];}});checkAW(v);};
+  document.getElementById('awclr').onclick=()=>{v.querySelectorAll('table.aw input').forEach(i=>i.value='');checkAW(v);};
+}
+function checkAW(v){
+  let solved=0;
+  AW.forEach((a,ri)=>{let ok=true;for(let c=0;c<a.w.length;c++){const inp=v.querySelector(`input[data-r="${ri}"][data-c="${c}"]`);if(!inp||inp.value!==a.w[c])ok=false;}
+    if(ok){solved++;a.w.split('').forEach((_,c)=>v.querySelector(`td[data-r="${ri}"][data-c="${c}"]`).classList.add('done'));}
+    else a.w.split('').forEach((_,c)=>{const td=v.querySelector(`td[data-r="${ri}"][data-c="${c}"]`);if(td)td.classList.remove('done');});});
+  // secret tiles: light up letter i if row i solved
+  const tiles=[...document.querySelectorAll('#awtiles span')];
+  AW.forEach((a,ri)=>{let ok=true;for(let c=0;c<a.w.length;c++){const inp=v.querySelector(`input[data-r="${ri}"][data-c="${c}"]`);if(!inp||inp.value!==a.w[c])ok=false;}
+    if(ok){tiles[ri].textContent=SECRET[ri];tiles[ri].classList.add('lit');v.querySelector(`td[data-r="${ri}"][data-c="${a.hi}"]`)?.classList.add('ok');}
+    else{tiles[ri].textContent='?';tiles[ri].classList.remove('lit');}});
+  document.getElementById('awsc').textContent=`${solved} / 4`;
+  document.getElementById('awwin').classList.toggle('show',solved===4);
+  if(solved===4)document.getElementById('awsc').classList.add('win');
+}
+
+/* ================= 3) PATH-FINDER (sorting) ================= */
+const SORT_ITEMS=[{k:'palm',em:'🌴',name:'Palm tree',grp:'plants'},{k:'ant',em:'🐜',name:'Ant',grp:'insects'},
+ {k:'sparrow',em:'🐦',name:'Sparrow',grp:'birds'},{k:'ladybug',em:'🐞',name:'Ladybug',grp:'insects'}];
+const SORT_BUCKETS=[{g:'plants',t:'Plants',em:'🌱'},{g:'insects',t:'Insects',em:'🐛'},{g:'birds',t:'Birds & others',em:'🐦'}];
+let sortSel=null,sortDone;
+function sort(v,g){
+  sortDone=new Set();sortSel=null;
+  v.innerHTML=head(g,'Send each living thing down the right path! Click a card, then click its group. <b>Ladybugs and ants are insects</b> (six legs).')
+   +`<div class="gamebar"><button class="btn ghost" id="strev">Reveal answers</button><button class="btn ghost" id="strst">Restart</button><span class="pill" id="stsc">0 / 4</span></div>
+     <div class="bank" id="stbank">${SORT_ITEMS.map(it=>`<div class="item" data-k="${it.k}"><span class="em">${it.em}</span>${it.name}</div>`).join('')}</div>
+     <div class="buckets">${SORT_BUCKETS.map(b=>`<div class="bucket" data-g="${b.g}"><h4>${b.em} ${b.t}</h4><div class="drop" data-drop="${b.g}"></div></div>`).join('')}</div>
+     <div class="win-banner" id="stwin">🎉 Every creature reached the right group — well sorted!</div>`;
+  const sel=()=>v.querySelectorAll('.item.sel').forEach(e=>e.classList.remove('sel'));
+  v.querySelectorAll('.item').forEach(el=>el.onclick=()=>{if(el.classList.contains('placed'))return;sel();sortSel=el;el.classList.add('sel');});
+  v.querySelectorAll('.bucket').forEach(bk=>bk.onclick=()=>{
+    if(!sortSel)return;const k=sortSel.dataset.k,it=SORT_ITEMS.find(x=>x.k===k);
+    if(it.grp===bk.dataset.g){
+      bk.querySelector('.drop').insertAdjacentHTML('beforeend',`<div class="got"><span class="em">${it.em}</span>${it.name}</div>`);
+      sortSel.classList.add('placed');sortSel.classList.remove('sel');sortDone.add(k);sortSel=null;
+      document.getElementById('stsc').textContent=`${sortDone.size} / 4`;
+      if(sortDone.size===4){document.getElementById('stsc').classList.add('win');document.getElementById('stwin').classList.add('show');}
+    }else{const s=sortSel;s.classList.add('bad');setTimeout(()=>s.classList.remove('bad'),350);}
+  });
+  document.getElementById('strst').onclick=()=>sort(v,g);
+  document.getElementById('strev').onclick=()=>{SORT_ITEMS.forEach(it=>{if(sortDone.has(it.k))return;const bk=v.querySelector(`.bucket[data-g="${it.grp}"] .drop`);bk.insertAdjacentHTML('beforeend',`<div class="got"><span class="em">${it.em}</span>${it.name}</div>`);const card=v.querySelector(`.item[data-k="${it.k}"]`);card.classList.add('placed');sortDone.add(it.k);});document.getElementById('stsc').textContent='4 / 4';};
+}
+
+/* ================= 4) CONNECT-THE-DOTS + MATCHING ================= */
+const FISH=[ [40,70],[70,45],[110,38],[150,45],[178,58],[200,45],[205,70],[200,95],[178,82],[150,95],[110,102],[70,95] ]; // outline points
+const MATCH_PAIRS=[{k:'fish',em:'🐟',a:'Fish',h:'💧 Water'},{k:'camel',em:'🐫',a:'Camel',h:'🏜️ Desert'},{k:'cow',em:'🐄',a:'Cow',h:'🌳 Green land'}];
+let dotIdx,matchSel,matchDone;
+function match(v,g){
+  dotIdx=0;matchSel=null;matchDone=new Set();
+  const pts=FISH.map((p,i)=>`<circle class="dot" data-i="${i}" cx="${p[0]}" cy="${p[1]}" r="9"></circle><text class="dl" x="${p[0]+ (p[0]>150?8:-14)}" y="${p[1]+(p[1]<70?-8:16)}">${i+1}</text>`).join('');
+  const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+  const left=shuf(MATCH_PAIRS),right=shuf(MATCH_PAIRS);
+  v.innerHTML=head(g,'First join the dots <b>1 → 12</b> to reveal the mystery animal. Then match each animal to the <b>habitat</b> where it lives.')
+   +`<h4 style="font-family:'Baloo 2';color:var(--blue);margin:2px 0 8px">Part A · Connect the dots</h4>
+     <div class="gamebar"><button class="btn ghost" id="dtrst">Restart dots</button><span class="pill" id="dtsc">0 / 12</span></div>
+     <div class="dotwrap"><svg class="dots" width="250" height="150" viewBox="0 0 250 150"><polyline id="dtline" fill="none" stroke="#3B6FD4" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" points=""></polyline>${pts}</svg></div>
+     <div class="reveal" id="dtrev">🐟 It's a <b>FISH</b> — and a fish lives in a <b>water</b> habitat!</div>
+     <h4 style="font-family:'Baloo 2';color:var(--blue);margin:20px 0 8px">Part B · Match animal → habitat</h4>
+     <div class="gamebar"><button class="btn ghost" id="mtrev">Reveal answers</button><span class="pill" id="mtsc">0 / 3</span></div>
+     <div class="matchgrid"><div class="mcol">${left.map(p=>`<div class="mcard" data-side="L" data-k="${p.k}"><span class="em">${p.em}</span>${p.a}</div>`).join('')}</div>
+       <div class="mcol">${right.map(p=>`<div class="mcard" data-side="R" data-k="${p.k}">${p.h}</div>`).join('')}</div></div>
+     <div class="win-banner" id="mtwin">🎉 Perfect matches — you know your habitats!</div>`;
+  // dots
+  v.querySelectorAll('circle.dot').forEach(c=>c.onclick=()=>{
+    const i=+c.dataset.i;if(i!==dotIdx)return;c.classList.add('hit');dotIdx++;
+    const line=v.querySelector('#dtline');line.setAttribute('points',FISH.slice(0,dotIdx).map(p=>p.join(',')).join(' '));
+    document.getElementById('dtsc').textContent=`${dotIdx} / 12`;
+    if(dotIdx===FISH.length){line.setAttribute('points',FISH.concat([FISH[0]]).map(p=>p.join(',')).join(' '));line.setAttribute('fill','rgba(59,111,212,.12)');document.getElementById('dtrev').style.display='block';document.getElementById('dtsc').classList.add('win');}
+  });
+  document.getElementById('dtrst').onclick=()=>match(v,g);
+  // matching
+  v.querySelectorAll('.mcard').forEach(c=>c.onclick=()=>{
+    if(c.classList.contains('done'))return;
+    if(!matchSel){matchSel=c;c.classList.add('sel');return;}
+    if(matchSel===c){c.classList.remove('sel');matchSel=null;return;}
+    if(matchSel.dataset.side===c.dataset.side){matchSel.classList.remove('sel');matchSel=c;c.classList.add('sel');return;}
+    if(matchSel.dataset.k===c.dataset.k){matchSel.classList.add('done');c.classList.add('done');matchSel.classList.remove('sel');matchDone.add(c.dataset.k);matchSel=null;
+      document.getElementById('mtsc').textContent=`${matchDone.size} / 3`;
+      if(matchDone.size===3){document.getElementById('mtsc').classList.add('win');document.getElementById('mtwin').classList.add('show');}
+    }else{const a=matchSel,b=c;a.classList.add('bad');b.classList.add('bad');setTimeout(()=>{a.classList.remove('bad','sel');b.classList.remove('bad');},350);matchSel=null;}
+  });
+  document.getElementById('mtrev').onclick=()=>{v.querySelectorAll('.mcard').forEach(c=>{c.classList.add('done');c.classList.remove('sel');});MATCH_PAIRS.forEach(p=>matchDone.add(p.k));document.getElementById('mtsc').textContent='3 / 3';document.getElementById('mtwin').classList.add('show');};
+}
+
+nav();render();
+</script>
+<script>
+(function(){
+ let dp=null;
+ addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e;var b=document.getElementById('installBtn');if(b)b.style.display='inline-flex';});
+ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('#installBtn');if(t&&dp){dp.prompt();dp=null;t.style.display='none';}});
+ addEventListener('appinstalled',()=>{var b=document.getElementById('installBtn');if(b)b.style.display='none';});
+ // If ever served over http(s) with a companion sw.js, register it; harmless (and skipped) for a local file.
+ if(location.protocol.startsWith('http')&&'serviceWorker'in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{});}
+})();
+</script>
+</body>
+</html>
